@@ -1,0 +1,183 @@
+:root{
+  --note-border: rgba(255,255,255,.12);
+}
+
+#notesSection .notes-toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.notes-search{
+  flex:1;
+  min-width:240px;
+}
+
+.notes-grid{
+  display:grid;
+  grid-template-columns: 260px 1fr;
+  gap:12px;
+  margin-top:12px;
+}
+
+.notes-list{
+  border:1px solid var(--note-border);
+  border-radius:12px;
+  overflow:hidden;
+  max-height:520px;
+  overflow-y:auto;
+  background: rgba(0,0,0,.18);
+}
+
+.notes-item{
+  padding:10px 12px;
+  cursor:pointer;
+  border-bottom:1px solid var(--note-border);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.notes-item:last-child{ border-bottom:none; }
+
+.notes-item:hover{ background: rgba(255,255,255,.06); }
+
+.notes-item.active{ background: rgba(255,255,255,.10); }
+
+.notes-item-title{
+  font-weight:700;
+}
+
+.notes-item-meta{
+  font-size:12px;
+  opacity:.85;
+}
+
+.notes-editor{
+  border:1px solid var(--note-border);
+  border-radius:12px;
+  overflow:hidden;
+  background: rgba(0,0,0,.10);
+}
+
+.notes-editor-head{
+  padding:12px;
+  border-bottom:1px solid var(--note-border);
+  background: rgba(255,255,255,.04);
+}
+
+.notes-editor-title{
+  font-weight:800;
+}
+
+.notes-editor-body{
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.notes-editor-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.notes-label{
+  font-size:13px;
+  opacity:.9;
+}
+
+.notes-select{
+  min-width:160px;
+}
+
+.notes-textarea{
+  width:100%;
+  resize:vertical;
+  min-height:160px;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--note-border);
+  background: rgba(0,0,0,.25);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.notes-editor-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* ===== Note blocks inside star modal ===== */
+.note-block{
+  margin-top:10px;
+  border:1px solid var(--note-border);
+  border-radius:12px;
+  overflow:hidden;
+  background: rgba(0,0,0,.18);
+}
+
+.note-block-head{
+  padding:8px 10px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  border-bottom:1px solid var(--note-border);
+  background: rgba(255,255,255,.04);
+}
+
+.note-block-title{
+  font-weight:800;
+  font-size:13px;
+}
+
+.note-block-body{
+  padding:10px;
+  font-size:13px;
+  line-height:1.45;
+}
+
+.note-block-empty{
+  opacity:.8;
+  font-style:italic;
+}
+
+.note-edit-btn{
+  padding:6px 10px;
+  border-radius:10px;
+  border:1px solid var(--note-border);
+  background: rgba(255,255,255,.06);
+  color: inherit;
+  cursor:pointer;
+}
+
+.note-edit-btn:hover{ background: rgba(255,255,255,.10); }
+
+.note-edit-area{
+  width:100%;
+  min-height:110px;
+  resize:vertical;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--note-border);
+  background: rgba(0,0,0,.22);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.note-edit-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+
+@media (max-width: 920px){
+  .notes-grid{ grid-template-columns: 1fr; }
+  .notes-list{ max-height:260px; }
+}

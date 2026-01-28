@@ -1,0 +1,89 @@
+/* ===== Add-on: Click sao -> Modal giải nghĩa ===== */
+.star-click{ cursor:pointer; }
+.star-click:hover{ filter: brightness(0.95); }
+
+/* Modal */
+#starModal.hidden{ display:none; }
+#starModal{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+}
+#starModal .modal-backdrop{
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,0.35);
+}
+#starModal .modal-card{
+  position:relative;
+  margin: 10vh auto 0;
+  width: min(720px, calc(100% - 24px));
+  background:#fff;
+  border-radius:14px;
+  border:1px solid #eee;
+  padding:12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  color:#111;
+  /* Popup is small on mobile/desktop => allow scroll */
+  max-height: 80vh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+#starModal .modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+#starModal .modal-title{
+  font-weight:900;
+  font-size:18px;
+}
+#starModal .modal-x{
+  width:auto;
+  height:36px;
+  padding:0 10px;
+  border-radius:10px;
+  background:#111;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+#starModal .modal-body{
+  margin-top:10px;
+  line-height:1.5;
+  color:#111;
+  overflow-y:auto;
+  padding-right:6px;
+  flex: 1 1 auto;
+}
+#starModal .modal-section{ margin-top:12px; }
+#starModal .modal-section h3{ margin:0 0 6px; font-size:14px; }
+
+#starModal .modal-chip{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:999px;
+  background:#f2f2f2;
+  margin: 0 6px 6px 0;
+  font-size:12px;
+}
+#starModal .small-muted{ color:#444; font-size:12px; }
+
+#starModal .modal-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#starModal .modal-open-notebook{
+  height:36px;
+  padding:0 10px;
+  border-radius:10px;
+  background:#f2f2f2;
+  color:#111;
+  border:1px solid #ddd;
+  cursor:pointer;
+  font-weight:700;
+}
+#starModal .modal-open-notebook:hover{ filter: brightness(0.97); }

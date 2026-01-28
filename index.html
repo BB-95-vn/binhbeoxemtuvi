@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tử Vi Khí Hóa - Khí Tiết</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./addon_star_modal.css" />
+  <link rel="stylesheet" href="./addon_can_table.css" />
+  <link rel="stylesheet" href="./addon_notes.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Tử Vi Khí Hóa - Khí Tiết</h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Thông tin sinh</h2>
+
+      <div class="grid">
+        <label>
+          <span>Họ tên</span>
+          <input id="fullName" type="text" placeholder="Nguyễn Vũ Bình" />
+        </label>
+
+        <label>
+          <span>Hồ sơ đã lưu</span>
+          <select id="profileSelect"></select>
+        </label>
+
+        <label>
+          <span>Tìm hồ sơ</span>
+          <input id="profileSearch" type="text" placeholder="Gõ để tìm nhanh..." />
+        </label>
+
+        <label>
+          <span>Loại tứ hoá</span>
+          <select id="tuhoaMode">
+            <option value="solarterm">Khí Tiết</option>
+            <option value="lunar">Âm Lịch</option>
+          </select>
+        </label>
+
+        <label class="inline">
+          <span>Quy ước khí tiết</span>
+          <div class="inlineRow">
+            <input id="solarCutoff13" type="checkbox" checked />
+            <span class="note">Nếu tiết khí xảy ra sau 13:00 thì tính sang ngày hôm sau</span>
+          </div>
+        </label>
+
+        <label>
+          <span>Ngày</span>
+          <input id="day" type="number" min="1" max="31" placeholder="20" />
+        </label>
+
+        <label>
+          <span>Tháng</span>
+          <input id="month" type="number" min="1" max="12" placeholder="12" />
+        </label>
+
+        <label>
+          <span>Năm</span>
+          <input id="year" type="number" min="1800" max="2200" placeholder="1995" />
+        </label>
+
+        <label>
+          <span>Âm/Dương lịch</span>
+          <select id="calendarType">
+            <option value="solar">Dương lịch</option>
+            <option value="lunar">Âm lịch</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Giờ</span>
+          <input id="hour" type="number" min="0" max="23" placeholder="18" />
+        </label>
+
+        <label>
+          <span>Phút</span>
+          <input id="minute" type="number" min="0" max="59" placeholder="30" />
+        </label>
+
+        <label>
+          <span>Giới tính</span>
+          <select id="gender">
+            <option value="male">Nam</option>
+            <option value="female">Nữ</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Timezone tiết khí</span>
+          <select id="tz"></select>
+        </label>
+
+        <label>
+          <span>Ngày xem (mặc định: hôm nay)</span>
+          <input id="viewDay" type="number" min="1" max="31" placeholder="16" />
+        </label>
+
+        <label>
+          <span>Tháng xem</span>
+          <input id="viewMonth" type="number" min="1" max="12" placeholder="1" />
+        </label>
+
+        <label>
+          <span>Năm xem</span>
+          <input id="viewYear" type="number" min="1800" max="2200" placeholder="2026" />
+        </label>
+
+      </div>
+
+      <div class="row">
+        <label class="checkbox">
+          <input id="isLeapMonth" type="checkbox" />
+          <span>Tháng nhuận (chỉ khi chọn Âm lịch)</span>
+        </label>
+        <div class="note">Quy ước tiết khí: nếu tiết khí xảy ra sau 13:00 thì tính sang ngày hôm sau (đúng như web tứ hoá của bạn).</div>
+      </div>
+
+      <div class="row actions">
+        <button id="btnGenerate" class="primary">Lập lá số</button>
+        <button id="btnReset" class="ghost">Xóa</button>
+        <button id="btnSaveProfile" class="ghost">Lưu hồ sơ</button>
+        <button id="btnDeleteProfile" class="ghost">Xóa hồ sơ</button>
+      </div>
+
+      <div class="note" id="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>Kết quả</h2>
+
+      <div class="resultGrid">
+        <div class="panel">
+          <h3>Tóm tắt</h3>
+          <div id="hoaSummary" class="note" style="margin:0 0 10px;"></div>
+          <div id="stats" class="stats"></div>
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer;">Debug JSON</summary>
+            <pre id="summary" class="pre"></pre>
+          </details>
+        </div>
+
+        <div class="panel">
+          <h3>12 cung</h3>
+          <div id="houses" class="houses"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="notesSection">
+      <h2>Sổ tay</h2>
+      <div class="notes-toolbar">
+        <input id="notesSearch" class="notes-search" type="text" placeholder="Tìm theo tên sao hoặc nội dung ghi chú..." />
+        <button id="btnNotesExport" class="ghost" type="button">Export</button>
+        <button id="btnNotesImport" class="ghost" type="button">Import</button>
+        <input id="notesImportFile" type="file" accept="application/json" hidden />
+      </div>
+      <div class="notes-grid">
+        <div class="notes-list" id="notesList"></div>
+        <div class="notes-editor" id="notesEditor">
+          <div class="notes-editor-head">
+            <div id="notesEditorTitle" class="notes-editor-title">Chọn một sao để xem/sửa ghi chú</div>
+          </div>
+          <div class="notes-editor-body">
+            <div class="notes-editor-row">
+              <label class="notes-label">Mục</label>
+              <select id="notesScope" class="notes-select">
+                <option value="base">Tổng quan</option>
+                <option value="hoa">Tứ hóa</option>
+                <option value="cung">Cung vị</option>
+              </select>
+              <select id="notesScopeKey" class="notes-select"></select>
+            </div>
+            <textarea id="notesTextarea" class="notes-textarea" rows="10" placeholder="Nhập ghi chú... (lưu tự động)"></textarea>
+            <div class="notes-editor-actions">
+              <button id="btnNotesSave" class="primary" type="button">Lưu</button>
+              <button id="btnNotesDelete" class="ghost" type="button">Xóa mục này</button>
+            </div>
+            <div class="note" id="notesHint">Gợi ý: ghi chú ở đây là GLOBAL — không phụ thuộc người/lá số/ngày xem.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">made by Nguyen Vu Binh.</footer>
+
+  <script type="module" src="./src/app.js"></script>
+  <script src="./addon_notes.js"></script>
+  <script src="./addon_star_modal.js"></script>
+  <script src="./addon_can_table.js"></script>
+
+  <!-- ===== ADD-ON: MODAL GIẢI NGHĨA SAO (CLICK SAO TRONG Ô) ===== -->
+  <div id="starModal" class="hidden" aria-hidden="true">
+    <div class="modal-backdrop" id="modalClose"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div id="modalTitle" class="modal-title">Chi tiết sao</div>
+        <div class="modal-actions">
+          <button id="btnOpenNotebook" class="modal-open-notebook" type="button">Mở trong Sổ tay</button>
+          <button id="modalX" class="modal-x" type="button" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+</body>
+</html>
